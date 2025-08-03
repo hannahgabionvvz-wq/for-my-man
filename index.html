@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Love! 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffc2d1, #e5c1f0);
+      color: #333;
+      overflow-x: hidden;
+    }
+    .center {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 1em;
+    }
+    .typing {
+      font-size: 2em;
+      color: #ff4f9a;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ff4f9a;
+      animation: typing 4s steps(40, end), blink .75s step-end infinite;
+      font-family: 'Poppins', sans-serif;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: #ff4f9a; }
+    }
+    .btn {
+      padding: 0.7em 1.5em;
+      margin: 1em;
+      font-size: 1em;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      color: white;
+    }
+    .yes-btn {
+      background: #f77eb9;
+    }
+    .yes-btn:hover {
+      background: #ff4f9a;
+    }
+    .no-btn {
+      background: #bbb;
+    }
+    .no-btn:hover {
+      background: #999;
+    }
+    .hidden { display: none; }
+    .input-style {
+      padding: 0.5em;
+      font-size: 1em;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin: 0.5em;
+    }
+    .box {
+      width: 100px;
+      height: 100px;
+      background: #fff0f5;
+      border: 2px dashed #ff69b4;
+      display: inline-block;
+      margin: 1em;
+      line-height: 100px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 15px;
+    }
+    .question {
+      font-size: 1.2em;
+      margin: 1em 0;
+    }
+    .quiz-option {
+      display: block;
+      background: #ffb6c1;
+      padding: 10px 15px;
+      margin: 5px auto;
+      border-radius: 10px;
+      cursor: pointer;
+      max-width: 300px;
+    }
+    .typing-box {
+      max-width: 600px;
+      font-size: 1.2em;
+      margin: 0 auto;
+      white-space: pre-wrap;
+      overflow: hidden;
+      border-right: 2px solid #ff4f9a;
+      animation: typing 6s steps(100, end), blink .75s step-end infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="center" id="intro">
+    <h1 class="typing">Would you like to open it?</h1>
+    <div>
+      <button class="btn yes-btn" onclick="startExperience()">Yes baby 💘</button>
+      <button class="btn no-btn" onclick="showSadScreen()">No 😢</button>
+    </div>
+  </div>
+
+  <div class="center hidden" id="sad">
+    <p class="typing">NOOO, GIVE ME ANOTHER CHANCE 😭</p>
+  </div>
+
+  <div class="center hidden" id="guess-game">
+    <h2 class="typing">Guess the word! 💌</h2>
+    <p>Hint: Something you call me 😚</p>
+    <input class="input-style" id="guessInput" placeholder="Type your guess here...">
+    <button class="btn yes-btn" onclick="checkGuess()">Submit</button>
+    <p id="guessResult"></p>
+  </div>
+
+  <div class="center hidden" id="gift-game">
+    <h2 class="typing">Find your gift 🎁</h2>
+    <div>
+      <div class="box" onclick="checkGift(true)">🎁</div>
+      <div class="box" onclick="checkGift(false)">🎁</div>
+    </div>
+    <p id="giftResult"></p>
+  </div>
+
+  <div class="center hidden" id="quiz-game">
+    <h2 class="typing">How Well Do You Know Me? 💭</h2>
+    <div id="quiz-content"></div>
+  </div>
+
+  <div class="center hidden" id="final-message">
+    <h2 class="typing">HAPPY BIRTHDAY, MY LOVE!! 🎉</h2>
+    <p class="typing-box" id="typingMessage"></p>
+    <img src="birthday-cake.png" style="max-width:300px; border-radius:20px; margin-top:20px;">
+
+    <br>
+    <button class="btn yes-btn" onclick="goBack()">Back to Start ⬅️</button>
+  </div>
+<script>
+  function showSadScreen() {
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('sad').classList.remove('hidden');
+  }
+
+  function startExperience() {
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('guess-game').classList.remove('hidden');
+  }
+
+  function checkGuess() {
+    const input = document.getElementById('guessInput').value.toLowerCase().trim();
+    if (input === 'baby' || input === 'lovey') {
+      document.getElementById('guessResult').innerText = "Correct! 😘";
+      setTimeout(() => {
+        document.getElementById('guess-game').classList.add('hidden');
+        document.getElementById('gift-game').classList.remove('hidden');
+      }, 1000);
+    } else {
+      document.getElementById('guessResult').innerText = "Try again, babe! 😅";
+    }
+  }
+
+  function checkGift(isCorrect) {
+    if (isCorrect) {
+      document.getElementById('giftResult').innerText = "Yay! You found it! 🎉";
+      setTimeout(() => {
+        document.getElementById('gift-game').classList.add('hidden');
+        document.getElementById('quiz-game').classList.remove('hidden');
+        loadQuiz();
+      }, 1000);
+    } else {
+      document.getElementById('giftResult').innerText = "Nope! Try the other one 😛";
+    }
+  }
+
+  const quizData = [
+    {
+      question: "When did I say yes and became your girlfriend?",
+      options: ["May 15, 2025", "May 20, 2025", "May 25, 2025", "June 1, 2025"],
+      correct: 2
+    },
+    {
+      question: "What's my favorite emoji?",
+      options: ["😂", "😭", "😈", "😍"],
+      correct: 2
+    },
+    {
+      question: "Which line do I always say to you?",
+      options: ["‘I’m sleepy/i'm so antok'", "‘Kain na ako’", "‘baby, i miss you’", "‘Good morning!’"],
+      correct: 1
+    },
+    {
+      question: "What would I do if I saw you in person?",
+      options: ["Cry", "kiss and hug you", "Punch you", "Just stare at you and smile"],
+      correct: 2
+    },
+    {
+      question: "What's MY used nickname for YOU?",
+      options: ["Cutie", "Honey", "Sweetie", "Lovey"],
+      correct: 4
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 5;
+
+  function loadQuiz() {
+    const quizContainer = document.getElementById("quiz-content");
+    quizContainer.innerHTML = "";
+
+    if (currentQuestion >= quizData.length) {
+      if (score === quizData.length) {
+        document.getElementById('quiz-game').classList.add('hidden');
+        document.getElementById('final-message').classList.remove('hidden');
+        startTyping();
+      } else {
+        // Retry logic
+        quizContainer.innerHTML = `<p>You got ${score}/${quizData.length}. Try again! 💪</p>
+        <button class="btn yes-btn" onclick="retryQuiz()">Retry</button>`;
+      }
+      return;
+    }
+
+    const q = quizData[currentQuestion];
+    const questionEl = document.createElement("p");
+    questionEl.classList.add("question");
+    questionEl.innerText = q.question;
+    quizContainer.appendChild(questionEl);
+
+    q.options.forEach((option, index) => {
+      const btn = document.createElement("button");
+      btn.classList.add("quiz-option");
+      btn.innerText = option;
+      btn.onclick = () => {
+        if (index === q.correct) {
+          score++;
+        }
+        currentQuestion++;
+        loadQuiz();
+      };
+      quizContainer.appendChild(btn);
+    });
+  }
+
+  function retryQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    loadQuiz();
+  }
+
+  function startTyping() {
+    const message = `Today’s your special day, and I just want to remind you how grateful I am to have you in my life. Out of everyone in the world, I somehow ended up with the most amazing person to call mine — and that’s something I’ll never take for granted.
+
+Thank you for always being there for me — for your patience, your hugs, your late-night chika, and even your corny jokes that somehow never fail to make me laugh. You have no idea how much light, comfort, and peace you bring into my life just by being you.
+
+I’ll always be here for you — through your highs, your lows, and everything in between. I’m so excited for all the adventures that still lie ahead of us, and I promise to keep cheering you on in everything you do.
+
+Happy birthday, babe. I love you more than words can ever say. 💖`;
+    let i = 0;
+    const typingBox = document.getElementById("typingMessage");
+    typingBox.innerText = "";
+    const speed = 25;
+
+    function type() {
+      if (i < message.length) {
+        typingBox.innerText += message.charAt(i);
+        i++;
+        setTimeout(type, speed);
+      }
+    }
+
+    type();
+  }
+
+  function goToJoke() {
+    document.getElementById('final-message').classList.add('hidden');
+    document.getElementById('joke-page').classList.remove('hidden');
+  }
+
+  function goBack() {
+    location.reload();
+  }
+</script>
+</body>
+</html>
